@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Sriprabanchan V | Full Stack Python Developer & AI Engineer</title>
+  <meta name="description"
+    content="Sriprabanchan V — B.Tech AI & Data Science Student, Full Stack Python Developer & AI Engineer. Experienced in Django/Flask, Next.js, AI/ML models, and databases." />
+  <meta name="keywords"
+    content="Sriprabanchan V, Full Stack Python Developer, AI Engineer, Machine Learning, Next.js, Django, Flask, Coimbatore, Portfolio" />
+  <meta name="author" content="Sriprabanchan V" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sriprabanchan V | Full Stack Python Developer & AI Engineer" />
+  <meta property="og:description" content="B.Tech AI & Data Science Student | Full-Stack Python/Web Developer building intelligent products." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://github.com/sri986501" />
+  <meta property="og:image" content="assets/images/profile.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sriprabanchan V | Full Stack Python Developer & AI Engineer" />
+  <meta name="twitter:description" content="B.Tech AI & Data Science Student | Full-Stack Python/Web Developer." />
+  <meta name="twitter:image" content="assets/images/profile.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo">SV</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <p class="loader-text">Loading Sriprabanchan's Portfolio...</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CUSTOM CURSOR & TRAIL CANVAS
+  ============================================================ -->
+  <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
+  <div id="cursor" aria-hidden="true">
+    <div id="cursor-ring"></div>
+    <svg id="cursor-dwell-svg" viewBox="0 0 50 50">
+      <circle id="cursor-dwell-circle" cx="25" cy="25" r="21"></circle>
+    </svg>
+  </div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="hand-pointer" aria-hidden="true" class="hand-pointer-badge">🖐️ Hand Pointer</div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header id="navbar" role="banner">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="#hero" class="nav-logo" aria-label="Sriprabanchan V Portfolio Home">
+        <span class="logo-icon">SV</span>
+        <span class="logo-text">Sriprabanchan<span class="logo-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#achievements" class="nav-link" data-section="achievements">Accomplishments</a></li>
+        <li><a href="#certificates" class="nav-link" data-section="certificates">Certifications</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon-light" aria-hidden="true">☀️</span>
+          <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+        </button>
+        <a href="/dashboard" class="btn btn-outline btn-sm" style="margin-left: 6px; border-color: rgba(99, 102, 241, 0.5); color: #a5b4fc; font-weight: 600;" target="_top">Dashboard →</a>
+        <a href="#contact" class="nav-cta btn btn-primary btn-sm">Hire Me</a>
+        <button id="hamburger" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         SECTION 1 — HERO
+    ============================================================ -->
+    <section id="hero" aria-label="Hero introduction">
+      <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+
+      <div class="hero-container">
+        <!-- Left: Text Content -->
+        <div class="hero-content" data-reveal="fade-right">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Open to Opportunities &amp; Collaborations</span>
+          </div>
+
+          <h1 class="hero-name">
+            Hi, I'm <span class="gradient-text">SRIPRABANCHAN V</span>
+          </h1>
+
+          <div class="hero-typed-wrap">
+            <span class="hero-typed-static">I'm a </span>
+            <span id="typed-text" class="typed-text" aria-label="Rotating job titles"></span>
+            <span class="typed-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-desc">
+            B.Tech Artificial Intelligence and Data Science student &amp; Full-Stack Python Developer. Building AI-integrated products end-to-end — from database architecture through to deployed, interactive user interfaces.
+          </p>
+
+          <div class="hero-location">
+            <span class="location-icon" aria-hidden="true">📍</span>
+            <span>Coimbatore, India – 641402 &nbsp;·&nbsp; +91 6381168356</span>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="mailto:sri592007@gmail.com" class="btn btn-primary btn-lg ripple" aria-label="Contact Me">
+              <span>✉</span> Get In Touch
+            </a>
+            <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg ripple" aria-label="View GitHub">
+              <span>🐙</span> GitHub Profile
+            </a>
+            <a href="#projects" class="btn btn-ghost btn-lg ripple" aria-label="View Projects">
+              View Projects →
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="social-link"
+              aria-label="GitHub Profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/sriprabanchan-vetriyazhagan" target="_blank" rel="noopener noreferrer" class="social-link"
+              aria-label="LinkedIn Profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="mailto:sri592007@gmail.com" class="social-link" aria-label="Send Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Profile Image -->
+        <div class="hero-image-wrap" data-reveal="fade-left">
+          <div class="hero-image-ring"></div>
+          <div class="hero-image-card">
+            <img src="assets/images/profile.png" alt="Sriprabanchan V — Full Stack Python Developer & AI Engineer" class="hero-profile-img" id="hero-profile-img"
+              loading="eager" />
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="float-badge badge-top-left" aria-hidden="true">
+            <span>🎓</span>
+            <div>
+              <strong>8.43</strong>
+              <small>CGPA (B.Tech AI&amp;DS)</small>
+            </div>
+          </div>
+          <div class="float-badge badge-bottom-right" aria-hidden="true">
+            <span>⚡</span>
+            <div>
+              <strong>1000+</strong>
+              <small>Problems Solved</small>
+            </div>
+          </div>
+          <div class="float-badge badge-bottom-left" aria-hidden="true">
+            <span>🏆</span>
+            <div>
+              <strong>1400+</strong>
+              <small>CodeChef &amp; LeetCode</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <div class="scroll-wheel"></div>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — ABOUT
+    ============================================================ -->
+    <section id="about" aria-label="About me">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Profile Summary</span>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">Technical precision with creative problem-solving to design and ship user-focused software</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Image -->
+          <div class="about-image-wrap" data-reveal="fade-right">
+            <div class="about-img-card">
+              <img src="assets/images/profile.png" alt="Sriprabanchan V profile" class="about-img" loading="lazy" />
+              <div class="about-img-badge">
+                <span>AI &amp; DS</span>
+                <small>B.Tech Student</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Text -->
+          <div class="about-text" data-reveal="fade-left">
+            <h3 class="about-heading">Full Stack Python Developer &amp; AI Engineer</h3>
+            <p class="about-para">
+              B.Tech Artificial Intelligence and Data Science student and full-stack Python/web developer with a strong foundation in data structures, algorithms, and competitive programming.
+            </p>
+            <p class="about-para">
+              Experienced in building AI-integrated products end-to-end — from database architecture through to deployed, interactive user interfaces. Comfortable working across modern AI-assisted development tools (Antigravity, Cursor, VS Code, Claude) and cloud data platforms (MongoDB, Supabase), with additional working knowledge of BI tools such as Tableau and Power BI. Combines technical precision with creative problem-solving to design and ship functional, user-focused software.
+            </p>
+
+            <div class="about-interests">
+              <span class="interest-tag">🐍 Python (Django/Flask)</span>
+              <span class="interest-tag">🤖 AI / Machine Learning</span>
+              <span class="interest-tag">⚛ Next.js &amp; TypeScript</span>
+              <span class="interest-tag">⚡ Competitive Programming</span>
+              <span class="interest-tag">🗄️ SQL / MongoDB / Supabase</span>
+              <span class="interest-tag">🎨 UI/UX &amp; Poster Design</span>
+            </div>
+
+            <div class="about-info-grid">
+              <div class="about-info-item">
+                <span class="info-label">Name</span>
+                <span class="info-value">SRIPRABANCHAN V</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">Degree</span>
+                <span class="info-value">B.Tech – Artificial Intelligence and Data Science</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">Institution</span>
+                <span class="info-value">Kalaignar Karunanidhi Institute of Technology</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">CGPA</span>
+                <span class="info-value">8.43</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">sri592007@gmail.com</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">Phone</span>
+                <span class="info-value">+91 6381168356</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">Location</span>
+                <span class="info-value">Coimbatore, India – 641402</span>
+              </div>
+              <div class="about-info-item">
+                <span class="info-label">GitHub</span>
+                <span class="info-value"><a href="https://github.com/sri986501" target="_blank">sri986501</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stats" data-reveal="fade-up">
+          <div class="stat-card" data-reveal="zoom">
+            <div class="stat-icon" aria-hidden="true">🧩</div>
+            <span class="stat-number" data-target="500">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">LeetCode Solved</span>
+          </div>
+          <div class="stat-card" data-reveal="zoom">
+            <div class="stat-icon" aria-hidden="true">🏆</div>
+            <span class="stat-number" data-target="1400">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">CodeChef / LeetCode Rating</span>
+          </div>
+          <div class="stat-card" data-reveal="zoom">
+            <div class="stat-icon" aria-hidden="true">💻</div>
+            <span class="stat-number" data-target="1000">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Total Problems Solved</span>
+          </div>
+          <div class="stat-card" data-reveal="zoom">
+            <div class="stat-icon" aria-hidden="true">⚡</div>
+            <span class="stat-number" data-target="80">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Contests Participated</span>
+          </div>
+          <div class="stat-card" data-reveal="zoom">
+            <div class="stat-icon" aria-hidden="true">🎯</div>
+            <span class="stat-number" data-target="15">0</span><span class="stat-plus">th Rank</span>
+            <span class="stat-label">Top Rank (out of 400+)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — EDUCATION
+    ============================================================ -->
+    <section id="education" class="section-alt" aria-label="Education timeline">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education <span class="gradient-text">Details</span></h2>
+          <p class="section-subtitle">Strong foundational learning in Artificial Intelligence and Data Science</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item" data-reveal="fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-badge">Expected 01/2028</div>
+              <h3>B.Tech – Artificial Intelligence and Data Science</h3>
+              <h4>Kalaignar Karunanidhi Institute of Technology, Coimbatore</h4>
+              <span class="timeline-date">📅 Expected Graduation: 01/2028 &nbsp;·&nbsp; CGPA: 8.43</span>
+              <p>Specializing in Artificial Intelligence and Data Science. Strong foundation in data structures, algorithms, object-oriented programming, database systems, and full-stack Python/web engineering.</p>
+              <div class="timeline-tags">
+                <span class="tag">CGPA: 8.43</span>
+                <span class="tag">AI &amp; Data Science</span>
+                <span class="tag">KIT Coimbatore</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — EXPERIENCE
+    ============================================================ -->
+    <section id="experience" aria-label="Work experience">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Work Experience</span>
+          <h2 class="section-title">Experience <span class="gradient-text">&amp; Internships</span></h2>
+          <p class="section-subtitle">Hands-on experience shipping full-stack Python web features and backend systems</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item" data-reveal="fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-badge" style="background:var(--color-primary)">06/2025 – 09/2025</div>
+              <h3>Full Stack Python Developer Intern</h3>
+              <h4>Coimbatore, India</h4>
+              <span class="timeline-date">📅 06/2025 – 09/2025</span>
+              <ul style="margin-top: 12px; padding-left: 18px; color: var(--color-text-muted); line-height: 1.7;">
+                <li>Built and shipped full-stack web features using Python (Django/Flask), REST APIs, and MySQL, from database schema design through to responsive front-end UI.</li>
+                <li>Implemented backend logic and automation scripts with efficient, object-oriented Python/C++, improving reliability through structured testing and debugging.</li>
+                <li>Collaborated on version-controlled codebases using Git, following structured workflows for code review and deployment.</li>
+              </ul>
+              <div class="timeline-tags" style="margin-top: 15px;">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">Flask</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">C++</span>
+                <span class="tag">Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5 — PROJECTS
+    ============================================================ -->
+    <section id="projects" class="section-alt" aria-label="Projects showcase">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Featured Works</span>
+          <h2 class="section-title">Projects <span class="gradient-text">Portfolio</span></h2>
+          <p class="section-subtitle">Core projects built end-to-end with modern frameworks, AI models, and database architectures</p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- SkillVerse AI -->
+          <article class="project-card" data-category="ai" data-reveal="fade-up">
+            <div class="project-img-wrap">
+              <div class="project-img-placeholder" style="background: linear-gradient(135deg,#2563EB,#7C3AED)">
+                <span aria-hidden="true">🧠</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="project-overlay-btn"
+                  aria-label="View SkillVerse AI on GitHub">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SkillVerse AI — AI-Powered Learning Operating System</h3>
+              <p class="project-desc">Designed and built an AI-powered Learning Operating System (Next.js, TypeScript, Prisma) delivering personalized, gamified, and interactive education focused on coding and technical skills. Implemented a database-backed backend to support user progress tracking, gamification logic, and personalized content delivery.</p>
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Prisma</span>
+                <span class="tag">AI System</span>
+                <span class="tag">Database</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm ripple" aria-label="GitHub">⟨/⟩ Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI Resume Screening -->
+          <article class="project-card" data-category="ai" data-reveal="fade-up">
+            <div class="project-img-wrap">
+              <div class="project-img-placeholder" style="background: linear-gradient(135deg,#7C3AED,#06B6D4)">
+                <span aria-hidden="true">📄</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="project-overlay-btn"
+                  aria-label="View Resume Screening System on GitHub">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI-Powered Resume Screening &amp; Job Recommendation System</h3>
+              <p class="project-desc">Built an AI system using NLP, TF-IDF vectorization, and cosine similarity to automate resume screening and generate ranked job recommendations, reducing manual bias and improving hiring efficiency.</p>
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+                <span class="tag">NLP</span>
+                <span class="tag">TF-IDF Vectorization</span>
+                <span class="tag">Cosine Similarity</span>
+                <span class="tag">Scikit-Learn</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm ripple" aria-label="GitHub">⟨/⟩ Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Automatic Lecture Notes -->
+          <article class="project-card" data-category="ai" data-reveal="fade-up">
+            <div class="project-img-wrap">
+              <div class="project-img-placeholder" style="background: linear-gradient(135deg,#EF4444,#F97316)">
+                <span aria-hidden="true">📹</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="project-overlay-btn"
+                  aria-label="View Automatic Lecture Notes on GitHub">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Automatic Lecture Notes Generation from Video</h3>
+              <p class="project-desc">Developed an AI-based framework using speech recognition, semantic analysis, and a hybrid LSTM+CNN model to automatically generate concise lecture notes from videos, achieving 90% accuracy.</p>
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+                <span class="tag">Speech Recognition</span>
+                <span class="tag">Semantic Analysis</span>
+                <span class="tag">Hybrid LSTM+CNN</span>
+                <span class="tag">Deep Learning</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm ripple" aria-label="GitHub">⟨/⟩ Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Farm Fresh -->
+          <article class="project-card" data-category="web" data-reveal="fade-up">
+            <div class="project-img-wrap">
+              <div class="project-img-placeholder" style="background: linear-gradient(135deg,#22C55E,#06B6D4)">
+                <span aria-hidden="true">🌾</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer" class="project-overlay-btn"
+                  aria-label="View Farm Fresh Platform on GitHub">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Farm Fresh — Farmer to Customer Direct Sales Platform</h3>
+              <p class="project-desc">Built a web platform enabling local farmers to sell produce directly to nearby customers, eliminating middlemen and ensuring fresh, affordable delivery.</p>
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+                <span class="tag">Django/Flask</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm ripple" aria-label="GitHub">⟨/⟩ Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6 — SKILLS
+    ============================================================ -->
+    <section id="skills" aria-label="Technical skills">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Skills &amp; Expertise</span>
+          <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">Categorized skills directly from my official resume</p>
+        </div>
+
+        <div class="skills-panels">
+          <div class="skills-panel active">
+            <div class="skills-grid">
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">💻</div>
+                <h4>Programming Languages</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">Java, C++, Python, TypeScript</p>
+                <div class="skill-bar-wrap" aria-label="Languages proficiency 92%">
+                  <div class="skill-bar" data-percent="92"></div>
+                </div>
+              </div>
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">🌐</div>
+                <h4>Web Development (Full Stack)</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">HTML, CSS, JavaScript, Django, Flask, Next.js</p>
+                <div class="skill-bar-wrap" aria-label="Web Dev proficiency 90%">
+                  <div class="skill-bar" data-percent="90"></div>
+                </div>
+              </div>
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">🗄️</div>
+                <h4>Databases</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">MongoDB, Supabase, MySQL, Oracle</p>
+                <div class="skill-bar-wrap" aria-label="Databases proficiency 88%">
+                  <div class="skill-bar" data-percent="88"></div>
+                </div>
+              </div>
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">⚡</div>
+                <h4>AI-Assisted Development ('Vibe Coding')</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">Antigravity, Cursor, VS Code, Claude</p>
+                <div class="skill-bar-wrap" aria-label="AI Tools proficiency 95%">
+                  <div class="skill-bar" data-percent="95"></div>
+                </div>
+              </div>
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">📊</div>
+                <h4>Data Analysis &amp; BI</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">Tableau, Power BI</p>
+                <div class="skill-bar-wrap" aria-label="Data Analysis proficiency 85%">
+                  <div class="skill-bar" data-percent="85"></div>
+                </div>
+              </div>
+
+              <div class="skill-card" data-reveal="fade-up">
+                <div class="skill-icon" aria-hidden="true">🎨</div>
+                <h4>Design</h4>
+                <p style="margin-top: 6px; font-weight: 600; color: var(--color-primary);">UI/UX Design, Poster Designing</p>
+                <div class="skill-bar-wrap" aria-label="Design proficiency 88%">
+                  <div class="skill-bar" data-percent="88"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7 — ACHIEVEMENTS
+    ============================================================ -->
+    <section id="achievements" class="section-alt" aria-label="Accomplishments">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Key Highlights</span>
+          <h2 class="section-title">Accomplishments <span class="gradient-text">&amp; Honors</span></h2>
+          <p class="section-subtitle">Track record of algorithmic excellence, competitive programming, and design</p>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card" data-reveal="zoom">
+            <div class="achievement-icon" aria-hidden="true">🧩</div>
+            <div class="achievement-counter">
+              <span class="ach-num" data-target="500">0</span>
+              <span class="ach-plus">+</span>
+            </div>
+            <h3 class="achievement-title">LeetCode Problems Solved</h3>
+            <p class="achievement-sub">1400+ Rating on CodeChef &amp; LeetCode</p>
+          </div>
+
+          <div class="achievement-card" data-reveal="zoom">
+            <div class="achievement-icon" aria-hidden="true">🏆</div>
+            <div class="achievement-counter">
+              <span class="ach-num" data-target="15">0</span>
+              <span class="ach-plus">th Rank</span>
+            </div>
+            <h3 class="achievement-title">Top 15 Competitive Rank</h3>
+            <p class="achievement-sub">Out of 400+ students in college competition</p>
+          </div>
+
+          <div class="achievement-card" data-reveal="zoom">
+            <div class="achievement-icon" aria-hidden="true">💻</div>
+            <div class="achievement-counter">
+              <span class="ach-num" data-target="1000">0</span>
+              <span class="ach-plus">+</span>
+            </div>
+            <h3 class="achievement-title">Problems Solved</h3>
+            <p class="achievement-sub">Across various coding platforms</p>
+          </div>
+
+          <div class="achievement-card" data-reveal="zoom">
+            <div class="achievement-icon" aria-hidden="true">⚡</div>
+            <div class="achievement-counter">
+              <span class="ach-num" data-target="80">0</span>
+              <span class="ach-plus">+</span>
+            </div>
+            <h3 class="achievement-title">Global Contests</h3>
+            <p class="achievement-sub">Participated in global competitive coding</p>
+          </div>
+
+          <div class="achievement-card" data-reveal="zoom">
+            <div class="achievement-icon" aria-hidden="true">🎨</div>
+            <div class="achievement-counter">
+              <span class="ach-num" data-target="1">0</span>
+              <span class="ach-plus"> Designer</span>
+            </div>
+            <h3 class="achievement-title">Poster Designer</h3>
+            <p class="achievement-sub">Working as poster designer at LCS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 8 — CERTIFICATIONS
+    ============================================================ -->
+    <section id="certificates" aria-label="Certifications">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Verified Knowledge</span>
+          <h2 class="section-title">Certifications <span class="gradient-text">&amp; Courses</span></h2>
+          <p class="section-subtitle">Certifications earned across Coursera and CISCO</p>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#2563EB20,#2563EB10)">
+              <span class="cert-logo" aria-hidden="true">📘</span>
+            </div>
+            <div class="cert-body">
+              <h4>Problem Solving Through Programming in C</h4>
+              <p>Coursera</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#7C3AED20,#7C3AED10)">
+              <span class="cert-logo" aria-hidden="true">🗄️</span>
+            </div>
+            <div class="cert-body">
+              <h4>Database Management System</h4>
+              <p>CISCO</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#06B6D420,#06B6D410)">
+              <span class="cert-logo" aria-hidden="true">🌐</span>
+            </div>
+            <div class="cert-body">
+              <h4>HTML, CSS &amp; JavaScript</h4>
+              <p>Coursera</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#22C55E20,#22C55E10)">
+              <span class="cert-logo" aria-hidden="true">🐍</span>
+            </div>
+            <div class="cert-body">
+              <h4>Foundation of Python</h4>
+              <p>CISCO</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#F59E0B20,#F59E0B10)">
+              <span class="cert-logo" aria-hidden="true">🐍</span>
+            </div>
+            <div class="cert-body">
+              <h4>Python Essentials 1 &amp; 2</h4>
+              <p>CISCO</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+
+          <div class="cert-card" data-reveal="fade-up">
+            <div class="cert-img-wrap" style="background:linear-gradient(135deg,#EF444420,#EF444410)">
+              <span class="cert-logo" aria-hidden="true">🤖</span>
+            </div>
+            <div class="cert-body">
+              <h4>Artificial Intelligence Essentials</h4>
+              <p>Coursera</p>
+              <span class="cert-date">Verified Credential</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 9 — CONTACT
+    ============================================================ -->
+    <section id="contact" class="section-alt" aria-label="Contact me">
+      <div class="section-container">
+        <div class="section-header" data-reveal="fade-up">
+          <span class="section-tag">Let's Connect</span>
+          <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-subtitle">Reach out for opportunities, internships, projects, or collaborations</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Info -->
+          <div class="contact-info" data-reveal="fade-right">
+            <h3>Let's build something functional and user-focused together</h3>
+            <p>Open to software engineering roles, full-stack Python development, and AI project collaborations.</p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">📧</div>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:sri592007@gmail.com" class="contact-value">sri592007@gmail.com</a>
+                  <span style="display:block; font-size:12px; opacity:0.8;">kit28.24bad163@gmail.com</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">📱</div>
+                <div>
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+916381168356" class="contact-value">+91 6381168356</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">📍</div>
+                <div>
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Coimbatore, India – 641402</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">💼</div>
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <a href="https://linkedin.com/in/sriprabanchan-vetriyazhagan" target="_blank" rel="noopener noreferrer"
+                    class="contact-value">linkedin.com/in/sriprabanchan-vetriyazhagan</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">🐙</div>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <a href="https://github.com/sri986501" target="_blank" rel="noopener noreferrer"
+                    class="contact-value">github.com/sri986501</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="contact-form-wrap" data-reveal="fade-left">
+            <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Full Name *</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Your full name" required
+                    autocomplete="name" aria-required="true" />
+                  <span class="form-error" role="alert" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address *</label>
+                  <input type="email" id="contact-email" name="email" placeholder="you@example.com" required
+                    autocomplete="email" aria-required="true" />
+                  <span class="form-error" role="alert" id="email-error"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject *</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="What's this about?" required
+                  aria-required="true" />
+                <span class="form-error" role="alert" id="subject-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message *</label>
+                <textarea id="contact-message" name="message" rows="6"
+                  placeholder="Tell me about your project or opportunity..." required aria-required="true"></textarea>
+                <span class="form-error" role="alert" id="message-error"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg ripple btn-full" id="form-submit">
+                <span class="btn-text">✉ Send Message</span>
+                <span class="btn-loading" aria-hidden="true">⟳ Sending...</span>
+              </button>
+            </form>
+            <div class="form-success" id="form-success" role="alert" aria-live="polite">
+              <span>🎉</span>
+              <h4>Message Sent!</h4>
+              <p>Thank you for reaching out. I'll get back to you shortly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sriprabanchan V. All rights reserved. Built with passion &amp; technical precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Permanent+Marker&family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Custom Display Fonts for Non-Technical / Creative Dimension
+   ========================================================================== */
+
+/* Road Range Regular: Primary display font for expressive headlines */
+@font-face {
+  font-family: 'Road Range';
+  src: local('Road Range Regular'),
+       local('Road Range'),
+       local('RoadRange-Regular'),
+       local('RoadRange'),
+       url('/assets/fonts/RoadRange-Regular.woff2') format('woff2'),
+       url('/assets/fonts/RoadRange-Regular.woff') format('woff'),
+       url('/assets/fonts/RoadRange-Regular.ttf') format('truetype'),
+       url('/assets/fonts/RoadRange-Regular.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Harry P: Decorative accent font for short labels, small titles & magical accents */
+@font-face {
+  font-family: 'Harry P';
+  src: local('Harry P'),
+       local('HarryP'),
+       local('HARRYP'),
+       local('Harry P Regular'),
+       url('/assets/fonts/HarryP.woff2') format('woff2'),
+       url('/assets/fonts/HarryP.woff') format('woff'),
+       url('/assets/fonts/HarryP.ttf') format('truetype'),
+       url('/assets/fonts/HarryP.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Scoped Typography Utilities */
+.font-road-range {
+  font-family: 'Road Range', 'Permanent Marker', 'Space Grotesk', -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-harry-p {
+  font-family: 'Harry P', 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+.font-nontech-heading {
+  font-family: 'Road Range', 'Space Grotesk', -apple-system, sans-serif;
+}
+
+.font-nontech-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Distressed Brush Lettering Text Treatment Inspired by Rules and Regulations Reference */
+.brush-distressed-white {
+  color: #FFFFFF;
+  text-shadow: 
+    0 2px 14px rgba(255, 255, 255, 0.35),
+    2px 2px 0px rgba(0, 0, 0, 0.9),
+    -1px -1px 0px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(239, 68, 68, 0.2);
+  letter-spacing: -0.01em;
+  transform: translateZ(0);
+}
+
+.brush-distressed-crimson {
+  color: #EF4444;
+  background: linear-gradient(135deg, #FF4545 0%, #DC2626 45%, #991B1B 80%, #7F1D1D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(239, 68, 68, 0.55)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  letter-spacing: -0.01em;
+  display: inline-block;
+  transform: translateZ(0);
+}
+
+.brush-letter-distress {
+  position: relative;
+  display: inline-block;
+}
+
+.brush-letter-distress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 6px 6px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.magical-gold-accent {
+  color: #D4AF37;
+  text-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+}
+
+.ink-paper-texture {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(220, 38, 38, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(185, 28, 28, 0.05) 0%, transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+
+:root {
+  --dev-bg: #0B0C0F;
+  --dev-surface: #101216;
+  --dev-surface-card: #15171B;
+  --dev-border: rgba(255, 255, 255, 0.07);
+  --dev-accent: #a855f7;
+  --dev-accent-glow: rgba(168, 85, 247, 0.3);
+
+  /* Signature Crimson Editorial Gallery Palette */
+  --gallery-bg: #100C0D;
+  --gallery-surface: #1A1113;
+  --gallery-accent: #8F1025;
+  --gallery-bright: #D72645;
+  --gallery-text: #F5F0EF;
+  --gallery-muted: #B9A9AB;
+  --gallery-line: rgba(215, 38, 69, 0.42);
+}
+
+.theme-dark {
+  --dev-bg: #0B0C0F;
+  --dev-surface: #101216;
+  --dev-surface-card: #15171B;
+  --dev-border: rgba(255, 255, 255, 0.07);
+  --dev-accent: #a855f7;
+  --dev-accent-glow: rgba(168, 85, 247, 0.3);
+}
+
+.theme-midnight {
+  --dev-bg: #030712;
+  --dev-surface: #0b132b;
+  --dev-border: #1c2541;
+  --dev-accent: #3a86ff;
+  --dev-accent-glow: rgba(58, 134, 255, 0.4);
+}
+
+.theme-cyberpunk {
+  --dev-bg: #0d0221;
+  --dev-surface: #19053a;
+  --dev-border: #2c0b5e;
+  --dev-accent: #00f0ff;
+  --dev-accent-glow: rgba(0, 240, 255, 0.5);
+}
+
+.theme-synthwave {
+  --dev-bg: #1a0b2e;
+  --dev-surface: #2b1055;
+  --dev-border: #441778;
+  --dev-accent: #ff007f;
+  --dev-accent-glow: rgba(255, 0, 127, 0.5);
+}
+
+.theme-light {
+  --dev-bg: #f8fafc;
+  --dev-surface: #ffffff;
+  --dev-border: #e2e8f0;
+  --dev-accent: #7c3aed;
+  --dev-accent-glow: rgba(124, 58, 237, 0.2);
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessible Visible Focus Indicators for Keyboard Users */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-panel {
+  background: rgba(16, 16, 22, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--dev-accent);
+  box-shadow: 0 10px 25px -5px var(--dev-accent-glow);
+}
+
+/* ==========================================================================
+   Hero Profile Image Framing & Composition
+   ========================================================================== */
+.hero-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(100, 40, 180, 0.10) 0%,
+    rgba(100, 40, 180, 0.25) 75%,
+    rgba(103, 44, 214, 0.45) 100%
+  );
+}
+
+/* ==========================================================================
+   Non-Technical Full-Screen Sunset Hero Background
+   ========================================================================== */
+.bg-nontech-sunset {
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  background-image: url('/images/non-tech/beyond-code-sunset.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50% 45%;
+}
+
+@media (min-width: 768px) {
+  .bg-nontech-sunset {
+    background-position: center center;
+  }
+}
+
+/* ==========================================================================
+   Technical Full-Screen Professional Hero Background
+   ========================================================================== */
+.bg-tech-hero {
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  background-image: url('/images/technical/hero-portrait.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 24% 18%;
+  background-color: #0d0818;
+}
+
+@media (min-width: 640px) {
+  .bg-tech-hero {
+    background-position: 20% 22%;
+  }
+}
+
+@media (min-width: 768px) {
+  .bg-tech-hero {
+    background-position: 16% 25%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bg-tech-hero {
+    background-position: left center;
+  }
+}
+
+
+
